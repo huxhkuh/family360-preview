@@ -2496,7 +2496,7 @@ function renderInputs(i){
  $('report').hidden=false;
  if(special(i)){
   mode=i===43?1:0;linkedForm(i);
-  for(const e of document.querySelectorAll('#aFields input,#rFields input,#rFields button'))e.disabled=story;
+  for(const e of document.querySelectorAll('#aFields input,#aFields button:not(#detail),#rFields input,#rFields button'))e.disabled=story;
  }else if(i===28)$('tools').innerHTML=taxForm();
  else if(!b)$('baseFields').innerHTML=`<div class="form-grid">${s.fields.map(f=>makeField(f,i)).join('')}</div>`;
  $('extras').innerHTML=`<details id="guide"><summary>${icon('book')} הנחיה לנציג</summary><p id="guideText"></p></details>`;
@@ -2521,7 +2521,7 @@ function refresh(){
  if(special(i)){
   if(i===34)$('amount').disabled=story||v.basis==='טרם נבדק';
   existing=i===34?calcArnona():calcTravel();
-  if(story)for(const e of document.querySelectorAll('#aFields button,#rFields button,#aFields input,#rFields input'))e.disabled=true;
+  if(story)for(const e of document.querySelectorAll('#aFields button:not(#detail),#rFields button,#aFields input,#rFields input'))e.disabled=true;
  }else{
   $('report').innerHTML=reportHTML(i);setLinks(i);
   if(i===44)$('report').hidden=story||!$('offer').open;
